@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ATLAS — The World Unfiltered</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --ink: #0a0804;
+  --paper: #f5f0e8;
+  --amber: #d4820a;
+  --amber-light: #f5a623;
+  --cream: #ede8dc;
+  --warm-gray: #8a8070;
+  --border: rgba(245,240,232,0.12);
+  --border-warm: rgba(212,130,10,0.3);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Newsreader',Georgia,serif;
+  background:var(--ink);
+  color:var(--paper);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{
+  position:fixed;
+  width:12px;height:12px;
+  background:var(--amber);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:normal;
+}
+
+#cursor-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1px solid var(--amber);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .08s ease,width .2s,height .2s,opacity .2s;
+  opacity:0.6;
+}
+
+body:hover #cursor{opacity:1;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 3rem;
+  mix-blend-mode:normal;
+  background:linear-gradient(to bottom, rgba(10,8,4,0.95), transparent);
+}
+
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;
+  letter-spacing:0.3em;
+  color:var(--paper);
+  text-decoration:none;
+}
+
+.nav-logo span{color:var(--amber);}
+
+.nav-issue{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  color:var(--warm-gray);
+  text-transform:uppercase;
+  text-align:center;
+}
+
+.nav-links{
+  display:flex;gap:2.5rem;list-style:none;
+}
+
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:0.68rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.nav-links a:hover{color:var(--amber);}
+
+/* ── HERO ── */
+#hero{
+  position:relative;
+  height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+
+.hero-img-half{
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-img-half img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.55) contrast(1.1);
+  transform:scale(1.05);
+  transition:transform 8s ease;
+}
+
+.hero-img-half:hover img{transform:scale(1);}
+
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, transparent 40%, var(--ink) 100%);
+  z-index:1;
+}
+
+.hero-text{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  z-index:10;
+  padding:4rem 3rem;
+  grid-column:1/-1;
+}
+
+.hero-kicker{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:1.5rem;
+  opacity:0;
+  animation:fadeUp .6s ease .3s forwards;
+}
+
+.hero-headline{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,11vw,170px);
+  line-height:0.92;
+  letter-spacing:0.01em;
+  color:var(--paper);
+  margin-bottom:1.5rem;
+  opacity:0;
+  animation:fadeUp .8s ease .5s forwards;
+}
+
+.hero-headline em{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--amber-light);
+}
+
+.hero-meta{
+  display:flex;align-items:center;gap:2rem;
+  opacity:0;
+  animation:fadeUp .6s ease .8s forwards;
+}
+
+.hero-author{
+  display:flex;align-items:center;gap:.75rem;
+}
+
+.author-img{
+  width:36px;height:36px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1.5px solid var(--amber);
+}
+
+.author-name{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.1em;
+  color:var(--warm-gray);
+}
+
+.author-name strong{
+  display:block;
+  color:var(--paper);
+  margin-bottom:1px;
+}
+
+.hero-sep{
+  width:1px;height:32px;
+  background:var(--border);
+}
+
+.read-time{
+  font-family:'DM Mono',monospace;
+  font-size:0.68rem;
+  letter-spacing:0.12em;
+  color:var(--warm-gray);
+  text-transform:uppercase;
+}
+
+.hero-scroll{
+  position:absolute;
+  right:3rem;bottom:3rem;
+  z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+  opacity:0;
+  animation:fadeIn 1s ease 1.2s forwards;
+}
+
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom, var(--amber), transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse{
+  0%,100%{opacity:.4;transform:scaleY(1);}
+  50%{opacity:1;transform:scaleY(0.6);}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--amber);
+  padding:.6rem 0;
+}
+
+.ticker-track{
+  display:flex;
+  white-space:nowrap;
+  animation:ticker 25s linear infinite;
+}
+
+.ticker-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;
+  letter-spacing:0.25em;
+  color:var(--ink);
+  padding:0 2.5rem;
+}
+
+.ticker-dot{
+  color:var(--ink);
+  opacity:0.4;
+}
+
+@keyframes ticker{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ── GRID SECTION ── */
+#stories{
+  padding:6rem 3rem;
+}
+
+.stories-header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:4rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1.5rem;
+}
+
+.stories-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,5vw,70px);
+  letter-spacing:0.05em;
+  color:var(--paper);
+}
+
+.view-all{
+  font-family:'DM Mono',monospace;
+  font-size:0.68rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--amber);
+  text-decoration:none;
+  transition:opacity .2s;
+}
+
+.view-all:hover{opacity:.7;}
+
+/* Bento grid */
+.stories-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:2px;
+}
+
+.story-card{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+
+.story-card img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.6) contrast(1.05);
+  transition:transform .6s ease, filter .6s ease;
+}
+
+.story-card:hover img{
+  transform:scale(1.04);
+  filter:brightness(0.45) contrast(1.1);
+}
+
+.card-content{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:2rem 1.75rem;
+  background:linear-gradient(to top, rgba(10,8,4,.95) 0%, rgba(10,8,4,.4) 70%, transparent 100%);
+  transition:padding .3s ease;
+}
+
+.story-card:hover .card-content{padding-bottom:2.5rem;}
+
+.card-tag{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:.6rem;
+}
+
+.card-title{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  line-height:1.2;
+  color:var(--paper);
+}
+
+.card-meta{
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.1em;
+  color:var(--warm-gray);
+  margin-top:.5rem;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .3s ease, transform .3s ease;
+}
+
+.story-card:hover .card-meta{opacity:1;transform:translateY(0);}
+
+/* Grid placements */
+.s1{grid-column:1/8;grid-row:1/2;height:520px;}
+.s2{grid-column:8/13;grid-row:1/2;height:520px;}
+.s3{grid-column:1/5;grid-row:2/3;height:360px;}
+.s4{grid-column:5/9;grid-row:2/3;height:360px;}
+.s5{grid-column:9/13;grid-row:2/3;height:360px;}
+
+.s1 .card-title{font-size:clamp(22px,2.5vw,34px);}
+.s2 .card-title{font-size:clamp(18px,2vw,26px);}
+.s3 .card-title,.s4 .card-title,.s5 .card-title{font-size:1.1rem;}
+
+/* ── FEATURE STORY ── */
+#feature{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  min-height:90vh;
+}
+
+.feature-img{
+  position:relative;
+  overflow:hidden;
+}
+
+.feature-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(0.75);
+}
+
+.feature-img::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to right, transparent 60%, var(--ink) 100%);
+}
+
+.feature-body{
+  padding:6rem 5rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:var(--ink);
+  border-left:1px solid var(--border);
+}
+
+.feature-label{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:2rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+.feature-label::before{
+  content:'';
+  display:block;
+  width:32px;height:1px;
+  background:var(--amber);
+}
+
+.feature-headline{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,6vw,88px);
+  line-height:0.95;
+  letter-spacing:0.02em;
+  color:var(--paper);
+  margin-bottom:2rem;
+}
+
+.feature-headline em{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--amber-light);
+}
+
+.feature-body p{
+  font-size:1rem;
+  font-weight:300;
+  color:rgba(245,240,232,0.65);
+  line-height:1.8;
+  margin-bottom:1.5rem;
+  max-width:480px;
+}
+
+.feature-body p:first-letter{
+  font-size:3.5rem;
+  font-weight:300;
+  float:left;
+  line-height:0.8;
+  margin:0.1em 0.1em 0 0;
+  color:var(--amber);
+  font-family:'Newsreader',serif;
+  font-style:italic;
+}
+
+.read-more{
+  display:inline-flex;
+  align-items:center;
+  gap:.75rem;
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--amber);
+  text-decoration:none;
+  margin-top:1rem;
+  transition:gap .2s ease;
+}
+
+.read-more:hover{gap:1.25rem;}
+
+.read-more::after{
+  content:'→';
+  font-size:1rem;
+}
+
+/* ── PHOTO ESSAY ── */
+#photo-essay{
+  padding:6rem 3rem;
+}
+
+.essay-header{
+  text-align:center;
+  margin-bottom:5rem;
+}
+
+.essay-header h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,8vw,120px);
+  letter-spacing:0.05em;
+  color:var(--paper);
+  line-height:1;
+}
+
+.essay-header h2 em{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--amber);
+}
+
+.essay-header p{
+  font-size:.9rem;
+  font-weight:300;
+  color:var(--warm-gray);
+  letter-spacing:0.05em;
+  margin-top:1rem;
+}
+
+/* Masonry-style photo grid */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+
+.photo-item{
+  position:relative;
+  overflow:hidden;
+}
+
+.photo-item img{
+  width:100%;
+  display:block;
+  object-fit:cover;
+  filter:brightness(0.85) contrast(1.05) saturate(0.9);
+  transition:transform .7s ease, filter .7s ease;
+}
+
+.photo-item:hover img{
+  transform:scale(1.03);
+  filter:brightness(0.7) contrast(1.1) saturate(1.1);
+}
+
+.photo-item.tall img{height:480px;}
+.photo-item.short img{height:280px;}
+.photo-item.wide{grid-column:span 2;}
+.photo-item.wide img{height:340px;}
+
+.photo-caption{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:1rem 1.25rem;
+  background:linear-gradient(to top, rgba(10,8,4,.85), transparent);
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:rgba(245,240,232,.5);
+  transform:translateY(100%);
+  transition:transform .3s ease;
+}
+
+.photo-item:hover .photo-caption{transform:translateY(0);}
+
+/* ── DESTINATIONS ── */
+#destinations{
+  padding:6rem 3rem;
+  border-top:1px solid var(--border);
+}
+
+.dest-header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:4rem;
+}
+
+.dest-header h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,5vw,68px);
+  letter-spacing:0.05em;
+}
+
+.dest-list{
+  list-style:none;
+}
+
+.dest-item{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  align-items:center;
+  gap:2rem;
+  padding:1.75rem 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:padding .25s ease;
+  text-decoration:none;
+  color:inherit;
+}
+
+.dest-item:hover{
+  padding-left:1rem;
+}
+
+.dest-num{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  color:var(--warm-gray);
+}
+
+.dest-info h3{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:1.6rem;
+  color:var(--paper);
+  transition:color .2s;
+}
+
+.dest-item:hover .dest-info h3{color:var(--amber-light);}
+
+.dest-info p{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+  margin-top:.25rem;
+}
+
+.dest-img{
+  width:96px;height:64px;
+  object-fit:cover;
+  border-radius:2px;
+  filter:brightness(0.7) saturate(0.8);
+  transition:filter .3s ease, transform .3s ease;
+}
+
+.dest-item:hover .dest-img{
+  filter:brightness(0.9) saturate(1.1);
+  transform:scale(1.04);
+}
+
+/* ── NEWSLETTER ── */
+#newsletter{
+  padding:8rem 3rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+  border-top:1px solid var(--border);
+}
+
+.nl-text h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,6vw,88px);
+  line-height:0.95;
+  letter-spacing:0.03em;
+  margin-bottom:1.5rem;
+}
+
+.nl-text h2 em{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--amber);
+}
+
+.nl-text p{
+  font-size:.95rem;
+  font-weight:300;
+  color:rgba(245,240,232,.55);
+  line-height:1.8;
+}
+
+.nl-form{
+  display:flex;
+  flex-direction:column;
+  gap:1.25rem;
+}
+
+.nl-form label{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+}
+
+.nl-form input{
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--border);
+  color:var(--paper);
+  font-family:'Newsreader',serif;
+  font-size:1.1rem;
+  font-style:italic;
+  font-weight:300;
+  padding:.75rem 0;
+  width:100%;
+  transition:border-color .2s;
+  outline:none;
+}
+
+.nl-form input::placeholder{
+  color:var(--warm-gray);
+}
+
+.nl-form input:focus{
+  border-color:var(--amber);
+}
+
+.nl-submit{
+  display:inline-flex;
+  align-items:center;
+  gap:1rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:0.2em;
+  color:var(--ink);
+  background:var(--amber);
+  border:none;
+  padding:.9rem 2.5rem;
+  cursor:pointer;
+  transition:background .2s, gap .2s;
+  margin-top:.5rem;
+  align-self:flex-start;
+}
+
+.nl-submit:hover{
+  background:var(--amber-light);
+  gap:1.5rem;
+}
+
+.nl-submit::after{content:'→';}
+
+/* ── FOOTER ── */
+footer{
+  padding:4rem 3rem 2.5rem;
+  border-top:1px solid var(--border);
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:4rem;
+}
+
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3rem;
+  letter-spacing:0.3em;
+  color:var(--paper);
+  text-decoration:none;
+}
+
+.footer-logo span{color:var(--amber);}
+
+.footer-tagline{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:.95rem;
+  color:var(--warm-gray);
+  margin-top:.25rem;
+}
+
+.footer-cols{
+  display:flex;
+  gap:6rem;
+}
+
+.footer-col h4{
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+  margin-bottom:1.25rem;
+}
+
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:.6rem;}
+.footer-col a{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:.95rem;
+  color:rgba(245,240,232,.5);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--amber);}
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+
+.footer-bottom p{
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:1.25rem 2rem;}
+  .nav-links{gap:1.5rem;}
+  #hero{grid-template-columns:1fr;}
+  .hero-img-half:last-child{display:none;}
+  #feature{grid-template-columns:1fr;}
+  .feature-img{height:60vh;}
+  .feature-body{padding:4rem 3rem;}
+  .photo-grid{grid-template-columns:1fr 1fr;}
+  .photo-item.wide{grid-column:span 2;}
+  #newsletter{grid-template-columns:1fr;gap:3rem;}
+  .footer-top{flex-direction:column;gap:2.5rem;}
+  .footer-cols{gap:3rem;flex-wrap:wrap;}
+  #stories{padding:4rem 2rem;}
+  .stories-grid{grid-template-columns:1fr 1fr;gap:2px;}
+  .s1{grid-column:1/2;height:400px;}
+  .s2{grid-column:2/3;height:400px;}
+  .s3,.s4,.s5{grid-column:span 1;height:280px;}
+  .dest-item{grid-template-columns:50px 1fr auto;}
+}
+
+@media(max-width:640px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links,.nav-issue{display:none;}
+  #hero .hero-text{padding:2rem 1.5rem;}
+  #stories{padding:3rem 1.25rem;}
+  .stories-grid{grid-template-columns:1fr;gap:2px;}
+  .s1,.s2,.s3,.s4,.s5{grid-column:1/-1;height:300px;}
+  #feature .feature-body{padding:3rem 1.5rem;}
+  #photo-essay{padding:4rem 1.25rem;}
+  .photo-grid{grid-template-columns:1fr;}
+  .photo-item.wide{grid-column:span 1;}
+  .photo-item.tall img,.photo-item.short img,.photo-item.wide img{height:260px;}
+  #destinations{padding:4rem 1.5rem;}
+  .dest-img{display:none;}
+  .dest-item{grid-template-columns:50px 1fr;}
+  #newsletter{padding:4rem 1.5rem;grid-template-columns:1fr;}
+  footer{padding:3rem 1.5rem 2rem;}
+  .footer-cols{flex-direction:column;gap:2rem;}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center;}
+  #cursor,#cursor-ring{display:none;}
+  body{cursor:auto;}
+}
+
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--amber);
+  outline-offset:3px;
+}
+</style>
+</head>
+<body>
+
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <a class="nav-logo" href="#">ATL<span>A</span>S</a>
+  <div class="nav-issue">Issue No. 47 · Summer 2025</div>
+  <ul class="nav-links">
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#destinations">Places</a></li>
+    <li><a href="#photo-essay">Photography</a></li>
+    <li><a href="#newsletter">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Cover story">
+  <div class="hero-img-half">
+    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=1400&q=80&fit=crop"
+         alt="Misty mountain valley at dawn, Faroe Islands"/>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-img-half">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80&fit=crop"
+         alt="Snow-capped peaks under a star-filled sky"/>
+  </div>
+
+  <div class="hero-text">
+    <p class="hero-kicker">Cover Story — The Faroe Islands</p>
+    <h1 class="hero-headline">Where the<br><em>earth breathes</em></h1>
+    <div class="hero-meta">
+      <div class="hero-author">
+        <img class="author-img"
+             src="https://images.unsplash.com/photo-1494790108755-2616b612b977?w=100&q=80&fit=crop&crop=face"
+             alt="Portrait of journalist Mara Lindström"/>
+        <div class="author-name">
+          <strong>Mara Lindström</strong>
+          Senior Correspondent
+        </div>
+      </div>
+      <div class="hero-sep"></div>
+      <span class="read-time">12 min read</span>
+      <div class="hero-sep"></div>
+      <span class="read-time">Photography · Björn Vik</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Faroe Islands</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Patagonia</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Sossusvlei</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Kyoto in Winter</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">The Silk Road</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Greenland</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Madagascar</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Atlas Mountains</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Faroe Islands</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Patagonia</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Sossusvlei</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Kyoto in Winter</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">The Silk Road</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Greenland</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Madagascar</span><span class="ticker-dot">◆</span>
+    <span class="ticker-item">Atlas Mountains</span><span class="ticker-dot">◆</span>
+  </div>
+</div>
+
+<!-- STORIES GRID -->
+<section id="stories">
+  <div class="stories-header reveal">
+    <h2 class="stories-title">Latest Stories</h2>
+    <a href="#" class="view-all">View All Issues →</a>
+  </div>
+
+  <div class="stories-grid">
+    <a href="#" class="story-card s1 reveal">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80&fit=crop"
+           alt="Dramatic green valley with river in Iceland"/>
+      <div class="card-content">
+        <div class="card-tag">Landscape · Iceland</div>
+        <h2 class="card-title">The Rivers That Run Uphill: Iceland's Geological Secrets</h2>
+        <div class="card-meta">By Elliot Marsh · 14 min · June 2025</div>
+      </div>
+    </a>
+
+    <a href="#" class="story-card s2 reveal" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=900&q=80&fit=crop"
+           alt="Gondola in narrow Venice canal at golden hour"/>
+      <div class="card-content">
+        <div class="card-tag">City · Venice</div>
+        <h2 class="card-title">The Venice Nobody Photographs Anymore</h2>
+        <div class="card-meta">By Chiara Romano · 9 min · May 2025</div>
+      </div>
+    </a>
+
+    <a href="#" class="story-card s3 reveal" style="transition-delay:.15s">
+      <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&q=80&fit=crop"
+           alt="Sand dunes of the Namib Desert at sunset"/>
+      <div class="card-content">
+        <div class="card-tag">Desert · Namibia</div>
+        <h2 class="card-title">Sossusvlei at First Light</h2>
+        <div class="card-meta">By Amara Osei · 7 min</div>
+      </div>
+    </a>
+
+    <a href="#" class="story-card s4 reveal" style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80&fit=crop"
+           alt="Lanterns glowing at a Japanese night market"/>
+      <div class="card-content">
+        <div class="card-tag">Culture · Japan</div>
+        <h2 class="card-title">Kyoto After Dark: The Night the Tourists Miss</h2>
+        <div class="card-meta">By Yuki Tanaka · 8 min</div>
+      </div>
+    </a>
+
+    <a href="#" class="story-card s5 reveal" style="transition-delay:.25s">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80&fit=crop"
+           alt="Rocky Patagonia peaks piercing through storm clouds"/>
+      <div class="card-content">
+        <div class="card-tag">Wild · Patagonia</div>
+        <h2 class="card-title">Torres del Paine in Storm Season</h2>
+        <div class="card-meta">By Lucas Fernández · 11 min</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURE STORY -->
+<section id="feature" aria-label="Feature article">
+  <div class="feature-img reveal">
+    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1400&q=85&fit=crop"
+         alt="Aerial view of Patagonian glacier flowing into turquoise lake"/>
+  </div>
+
+  <div class="feature-body reveal" style="transition-delay:.15s">
+    <div class="feature-label">Feature Essay</div>
+    <h2 class="feature-headline">The Last<br><em>Wild</em><br>Places</h2>
+    <p>The world's truly remote corners are not disappearing — they are being redefined. In an era when every coordinate is searchable and every summit photographed, wilderness is no longer a matter of geography.</p>
+    <p>It is a matter of attention. Our photographer spent 60 days in southern Patagonia — no itinerary, no guide, just a tent and a medium format camera.</p>
+    <a href="#" class="read-more">Read the Full Essay</a>
+  </div>
+</section>
+
+<!-- PHOTO ESSAY -->
+<section id="photo-essay">
+  <div class="essay-header reveal">
+    <h2>Frames<br>from the <em>Road</em></h2>
+    <p>A visual dispatch from our photographers in the field · Summer 2025</p>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-item tall reveal">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&fit=crop"
+           alt="Snow-covered Swiss Alps with dramatic cloud formation"/>
+      <div class="photo-caption">Swiss Alps · F. Dubois</div>
+    </div>
+
+    <div class="photo-item short reveal" style="transition-delay:.08s">
+      <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=800&q=80&fit=crop"
+           alt="Lone tree on a vast Icelandic lava field"/>
+      <div class="photo-caption">Iceland · K. Magnusson</div>
+    </div>
+
+    <div class="photo-item tall reveal" style="transition-delay:.16s">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80&fit=crop"
+           alt="Glassy lake reflecting towering Dolomite peaks"/>
+      <div class="photo-caption">Dolomites · A. Ferrari</div>
+    </div>
+
+    <div class="photo-item wide reveal" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1400&q=80&fit=crop"
+           alt="Endless sand dunes meeting the horizon in Morocco"/>
+      <div class="photo-caption">Sahara, Morocco · R. Benzekri</div>
+    </div>
+
+    <div class="photo-item short reveal" style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80&fit=crop"
+           alt="Infinity pool overlooking a tropical island bay"/>
+      <div class="photo-caption">Bali · D. Suharto</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="dest-header reveal">
+    <h2>Next <em>Horizons</em></h2>
+    <a href="#" class="view-all">Full Index →</a>
+  </div>
+
+  <ul class="dest-list" role="list">
+    <li>
+      <a href="#" class="dest-item reveal">
+        <span class="dest-num">01</span>
+        <div class="dest-info">
+          <h3>Greenland's Ice Sheet</h3>
+          <p>Arctic · Extreme Expedition · Aug–Sep 2025</p>
+        </div>
+        <img class="dest-img"
+             src="https://images.unsplash.com/photo-1537519773037-5cbc47cfae31?w=200&q=70&fit=crop"
+             alt="Icebergs floating in Greenland's fjord"/>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="dest-item reveal" style="transition-delay:.05s">
+        <span class="dest-num">02</span>
+        <div class="dest-info">
+          <h3>The Rub' al Khali</h3>
+          <p>Arabian Peninsula · Desert Crossing · Oct 2025</p>
+        </div>
+        <img class="dest-img"
+             src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=200&q=70&fit=crop"
+             alt="Arabian desert dunes at sunrise"/>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="dest-item reveal" style="transition-delay:.1s">
+        <span class="dest-num">03</span>
+        <div class="dest-info">
+          <h3>Socotra Island</h3>
+          <p>Yemen · Alien Landscapes · Nov 2025</p>
+        </div>
+        <img class="dest-img"
+             src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=200&q=70&fit=crop"
+             alt="Dragon blood trees on Socotra Island"/>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="dest-item reveal" style="transition-delay:.15s">
+        <span class="dest-num">04</span>
+        <div class="dest-info">
+          <h3>Antarctica Peninsula</h3>
+          <p>South Pole · Expedition · Dec 2025–Jan 2026</p>
+        </div>
+        <img class="dest-img"
+             src="https://images.unsplash.com/photo-1534008757030-27299c4371b6?w=200&q=70&fit=crop"
+             alt="Antarctica iceberg and penguins"/>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="dest-item reveal" style="transition-delay:.2s">
+        <span class="dest-num">05</span>
+        <div class="dest-info">
+          <h3>The Ethiopian Highlands</h3>
+          <p>East Africa · Cultural Trek · Feb 2026</p>
+        </div>
+        <img class="dest-img"
+             src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=200&q=70&fit=crop"
+             alt="Ethiopian highlands landscape with ancient church"/>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" aria-label="Newsletter subscription">
+  <div class="nl-text reveal">
+    <span style="font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:1rem;">The Dispatch</span>
+    <h2>Stories that<br>move <em>you</em></h2>
+    <p style="margin-top:1.5rem;">Every two weeks, one story. Not a digest, not a roundup — a single, carefully crafted piece of travel writing delivered to your inbox. No algorithms. No noise.</p>
+    <p>Trusted by 84,000 readers in 120 countries.</p>
+  </div>
+
+  <div class="reveal" style="transition-delay:.15s">
+    <form class="nl-form" onsubmit="return false;">
+      <div>
+        <label for="nl-name">Your name</label>
+        <input id="nl-name" type="text" placeholder="First Lastname" autocomplete="name"/>
+      </div>
+      <div>
+        <label for="nl-email">Email address</label>
+        <input id="nl-email" type="email" placeholder="you@somewhere.com" autocomplete="email"/>
+      </div>
+      <button class="nl-submit" type="submit">Subscribe</button>
+      <p style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--warm-gray);margin-top:.25rem;">No spam. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">ATL<span>A</span>S</a>
+      <p class="footer-tagline">The world, unfiltered.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Africa</a></li>
+          <li><a href="#">Asia Pacific</a></li>
+          <li><a href="#">The Americas</a></li>
+          <li><a href="#">Europe</a></li>
+          <li><a href="#">Polar Regions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Magazine</h4>
+        <ul>
+          <li><a href="#">Current Issue</a></li>
+          <li><a href="#">Archive</a></li>
+          <li><a href="#">Photo Essays</a></li>
+          <li><a href="#">Dispatches</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Atlas</a></li>
+          <li><a href="#">Contributors</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Atlas Magazine. All rights reserved.</p>
+    <p>Printed in limited editions of 5,000</p>
+    <p>Issue 47 · ISSN 2041-8892</p>
+  </div>
+</footer>
+
+<script>
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px';
+  cursor.style.top=my+'px';
+});
+
+function animRing(){
+  rx+=(mx-rx)*0.12;
+  ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';
+  ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// Cursor hover effect
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='6px';
+    cursor.style.height='6px';
+    ring.style.width='56px';
+    ring.style.height='56px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px';
+    cursor.style.height='12px';
+    ring.style.width='36px';
+    ring.style.height='36px';
+  });
+});
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
